@@ -125,7 +125,7 @@ create_maintain_evpn_entry(const struct neighbor_ctx_in *n_ctx_in,
     };
 
     snprintf(entry->vxlan_if_name, sizeof entry->vxlan_if_name,
-             "ovnvxlan%"PRIu32, vni);
+             "ovnvx%"PRIu32, vni);
     snprintf(entry->br_if_name, sizeof entry->br_if_name,
              "ovnbr%"PRIu32, vni);
     snprintf(entry->lo_if_name, sizeof entry->lo_if_name,

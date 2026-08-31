@@ -23918,15 +23918,15 @@ check ovn-nbctl --wait=hv sync
 # Check no vrf exists since it's only fdb mode configured.
 AT_CHECK([ip a | grep -q ovnvrf100], [1])
 AT_CHECK([ip a | grep -q ovnbr100], [0])
-AT_CHECK([ip a | grep -q ovnvxlan100], [0])
+AT_CHECK([ip a | grep -q ovnvx100], [0])
 AT_CHECK([ip a | grep -q ovnlo100], [0])
 
-AT_CHECK([ip -d link show ovnvxlan$vni | grep -oP ' id \K[[0-9]]+'], [0], [dnl
+AT_CHECK([ip -d link show ovnvx$vni | grep -oP ' id \K[[0-9]]+'], [0], [dnl
 100
 ], [ignore])
 
 # The default dstport is used since it is not requested explicitly.
-AT_CHECK([ip -d link show ovnvxlan$vni | grep -oP 'dstport \K[[0-9]]+'],[0], [dnl
+AT_CHECK([ip -d link show ovnvx$vni | grep -oP 'dstport \K[[0-9]]+'],[0], [dnl
 4790
 ], ignore)
 
@@ -23936,7 +23936,7 @@ check ovn-nbctl \
             other_config:dynamic-routing-maintain-evpn-vxlan-port=4791
 check ovn-nbctl --wait=hv sync
 
-OVS_WAIT_UNTIL([test "$(ip -d link show ovnvxlan$vni |
+OVS_WAIT_UNTIL([test "$(ip -d link show ovnvx$vni |
                         grep -oP 'dstport \K[[0-9]]+')" = "4791"])
 
 check ovn-nbctl \
@@ -23944,14 +23944,14 @@ check ovn-nbctl \
             dynamic-routing-maintain-evpn-vxlan-port
 check ovn-nbctl --wait=hv sync
 
-OVS_WAIT_UNTIL([test "$(ip -d link show ovnvxlan$vni |
+OVS_WAIT_UNTIL([test "$(ip -d link show ovnvx$vni |
                         grep -oP 'dstport \K[[0-9]]+')" = "4790"])
 
-AT_CHECK([ip -d link show ovnvxlan$vni | grep -q 'local 169.0.0.1'], [0], [ignore], [ignore])
+AT_CHECK([ip -d link show ovnvx$vni | grep -q 'local 169.0.0.1'], [0], [ignore], [ignore])
 
-AT_CHECK([ip -d link show ovnvxlan$vni | grep -q 'nolearning'], [0], [ignore], [ignore])
+AT_CHECK([ip -d link show ovnvx$vni | grep -q 'nolearning'], [0], [ignore], [ignore])
 
-AT_CHECK([ip link show ovnvxlan$vni | grep -oP 'master \K\S+'],[0], [dnl
+AT_CHECK([ip link show ovnvx$vni | grep -oP 'master \K\S+'],[0], [dnl
 ovnbr100
 ])
 AT_CHECK([ip link show ovnlo$vni | grep -oP 'master \K\S+'],[0], [dnl
@@ -23975,13 +23975,13 @@ check ovn-nbctl --wait=hv sync
 # Check vrf exists since it's fdb + ip mode configured.
 AT_CHECK([ip a | grep -q ovnvrf100], [0])
 AT_CHECK([ip a | grep -q ovnbr100], [0])
-AT_CHECK([ip a | grep -q ovnvxlan100], [0])
+AT_CHECK([ip a | grep -q ovnvx100], [0])
 AT_CHECK([ip a | grep -q ovnlo100], [0])
 
 AT_CHECK([ip link show ovnlo$vni | grep -oP 'master \K\S+'], [0], [dnl
 ovnbr100
 ])
-AT_CHECK([ip link show ovnvxlan$vni | grep -oP 'master \K\S+'], [0], [dnl
+AT_CHECK([ip link show ovnvx$vni | grep -oP 'master \K\S+'], [0], [dnl
 ovnbr100
 ])
 AT_CHECK([ip link show ovnbr$vni | grep -oP 'master \K\S+'], [0], [dnl
@@ -24045,13 +24045,13 @@ check ovn-nbctl set Logical_Switch ls-evpn \
 check ovn-nbctl --wait=hv sync
 AT_CHECK([ip a | grep -q ovnvrf100], [1])
 AT_CHECK([ip a | grep -q ovnbr100], [0])
-AT_CHECK([ip a | grep -q ovnvxlan100], [0])
+AT_CHECK([ip a | grep -q ovnvx100], [0])
 AT_CHECK([ip a | grep -q ovnlo100], [0])
 
 AT_CHECK([ip link show ovnlo$vni | grep -oP 'master \K\S+'], [0], [dnl
 ovnbr100
 ])
-AT_CHECK([ip link show ovnvxlan$vni | grep -oP 'master \K\S+'], [0], [dnl
+AT_CHECK([ip link show ovnvx$vni | grep -oP 'master \K\S+'], [0], [dnl
 ovnbr100
 ])
 
@@ -24062,9 +24062,9 @@ check ovn-nbctl --wait=hv sync
 
 AT_CHECK([ip a | grep -q ovnvrf100], [0])
 AT_CHECK([ip a | grep -q ovnbr100], [0])
-AT_CHECK([ip a | grep -q ovnvxlan100], [0])
+AT_CHECK([ip a | grep -q ovnvx100], [0])
 AT_CHECK([ip a | grep -q ovnlo100], [1])
-AT_CHECK([ip link show ovnvxlan$vni | grep -oP 'master \K\S+'],[0], [dnl
+AT_CHECK([ip link show ovnvx$vni | grep -oP 'master \K\S+'],[0], [dnl
 ovnbr100
 ])
 AT_CHECK([ip link show ovnbr$vni | grep -oP 'master \K\S+'],[0], [dnl
@@ -24078,13 +24078,13 @@ check ovn-nbctl --wait=hv sync
 
 AT_CHECK([ip a | grep -q ovnvrf100], [0])
 AT_CHECK([ip a | grep -q ovnbr100], [0])
-AT_CHECK([ip a | grep -q ovnvxlan100], [0])
+AT_CHECK([ip a | grep -q ovnvx100], [0])
 AT_CHECK([ip a | grep -q ovnlo100], [0])
 
 AT_CHECK([ip link show ovnlo$vni | grep -oP 'master \K\S+'], [0], [dnl
 ovnbr100
 ])
-AT_CHECK([ip link show ovnvxlan$vni | grep -oP 'master \K\S+'], [0], [dnl
+AT_CHECK([ip link show ovnvx$vni | grep -oP 'master \K\S+'], [0], [dnl
 ovnbr100
 ])
 AT_CHECK([ip link show ovnbr$vni | grep -oP 'master \K\S+'],[0], [dnl
@@ -24093,7 +24093,7 @@ ovnvrf100
 
 AS_BOX([ovn-controller exit --restart: EVPN stack must survive])
 br_ifindex=$(cat /sys/class/net/ovnbr$vni/ifindex)
-vxlan_ifindex=$(cat /sys/class/net/ovnvxlan$vni/ifindex)
+vxlan_ifindex=$(cat /sys/class/net/ovnvx$vni/ifindex)
 lo_ifindex=$(cat /sys/class/net/ovnlo$vni/ifindex)
 vrf_ifindex=$(cat /sys/class/net/ovnvrf$vni/ifindex)
 
@@ -24103,7 +24103,7 @@ OVS_WAIT_WHILE([kill -0 $TMPPID 2>/dev/null])
 
 AT_CHECK([test "$(cat /sys/class/net/ovnvrf$vni/ifindex)" = "$vrf_ifindex"])
 AT_CHECK([test "$(cat /sys/class/net/ovnbr$vni/ifindex)" = "$br_ifindex"])
-AT_CHECK([test "$(cat /sys/class/net/ovnvxlan$vni/ifindex)" = "$vxlan_ifindex"])
+AT_CHECK([test "$(cat /sys/class/net/ovnvx$vni/ifindex)" = "$vxlan_ifindex"])
 AT_CHECK([test "$(cat /sys/class/net/ovnlo$vni/ifindex)" = "$lo_ifindex"])
 
 start_daemon ovn-controller
@@ -24111,13 +24111,13 @@ check ovn-nbctl --wait=hv sync
 
 AT_CHECK([test "$(cat /sys/class/net/ovnvrf$vni/ifindex)" = "$vrf_ifindex"])
 AT_CHECK([test "$(cat /sys/class/net/ovnbr$vni/ifindex)" = "$br_ifindex"])
-AT_CHECK([test "$(cat /sys/class/net/ovnvxlan$vni/ifindex)" = "$vxlan_ifindex"])
+AT_CHECK([test "$(cat /sys/class/net/ovnvx$vni/ifindex)" = "$vxlan_ifindex"])
 AT_CHECK([test "$(cat /sys/class/net/ovnlo$vni/ifindex)" = "$lo_ifindex"])
 
 AT_CHECK([ip link show ovnbr$vni | grep -oP 'master \K\S+'], [0], [dnl
 ovnvrf100
 ])
-AT_CHECK([ip link show ovnvxlan$vni | grep -oP 'master \K\S+'], [0], [dnl
+AT_CHECK([ip link show ovnvx$vni | grep -oP 'master \K\S+'], [0], [dnl
 ovnbr100
 ])
 AT_CHECK([ip link show ovnlo$vni | grep -oP 'master \K\S+'], [0], [dnl
@@ -24132,7 +24132,7 @@ OVS_APP_EXIT_AND_WAIT([ovn-controller])
 
 AT_CHECK([ip link show ovnvrf$vni], [1], [ignore], [ignore])
 AT_CHECK([ip link show ovnbr$vni], [1], [ignore], [ignore])
-AT_CHECK([ip link show ovnvxlan$vni], [1], [ignore], [ignore])
+AT_CHECK([ip link show ovnvx$vni], [1], [ignore], [ignore])
 AT_CHECK([ip link show ovnlo$vni], [1], [ignore], [ignore])
 
 # Bring the stack back for the remaining checks.
@@ -24143,7 +24143,7 @@ check ovn-nbctl --wait=hv sync
 
 AT_CHECK([ip link show ovnvrf$vni], [0], [ignore], [ignore])
 AT_CHECK([ip link show ovnbr$vni], [0], [ignore], [ignore])
-AT_CHECK([ip link show ovnvxlan$vni], [0], [ignore], [ignore])
+AT_CHECK([ip link show ovnvx$vni], [0], [ignore], [ignore])
 AT_CHECK([ip link show ovnlo$vni], [0], [ignore], [ignore])
 
 AS_BOX([Remove maintain-evpn - full stack cleanup])
@@ -24153,7 +24153,7 @@ check ovn-nbctl --wait=hv sync
 
 AT_CHECK([ip a | grep -q ovnvrf100], [1])
 AT_CHECK([ip a | grep -q ovnbr100], [1])
-AT_CHECK([ip a | grep -q ovnvxlan100], [1])
+AT_CHECK([ip a | grep -q ovnvx100], [1])
 AT_CHECK([ip a | grep -q ovnlo100], [1])
 
 ip link del vxlan_sys_4789
