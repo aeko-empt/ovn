@@ -146,17 +146,9 @@ create_maintain_evpn_entry(const struct neighbor_ctx_in *n_ctx_in,
         return false;
     }
 
-    if (nrm_mode_IP_is_set(redistribute_mode)) {
-        const char *lrp_name = smap_get(&ld->datapath->external_ids,
-                                        "dynamic-routing-maintain-evpn-lrp");
-        if (!lrp_name) {
-            VLOG_WARN_RL(&rl, "dynamic-routing-maintain-evpn=mvd is set with "
-                         "IP redistribution on datapath "UUID_FMT" but "
-                         "dynamic-routing-maintain-evpn-lrp is not configured",
-                         UUID_ARGS(&ld->datapath->header_.uuid));
-            return false;
-        }
-
+    const char *lrp_name = smap_get(&ld->datapath->external_ids,
+                                    "dynamic-routing-maintain-evpn-lrp");
+    if (nrm_mode_IP_is_set(redistribute_mode) && lrp_name) {
         const struct sbrec_port_binding *pb =
             lport_lookup_by_name(n_ctx_in->sbrec_pb_by_name, lrp_name);
         if (!pb) {
